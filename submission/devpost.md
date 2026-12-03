@@ -4,8 +4,6 @@ Category: **Apps for Business Teams** (managers, team leads, HR and people opera
 
 Bonus prizes entered: **Best apps with Teamwork Graph integration**, **Best Agents (Rovo)**, **Best app with Atlassian MCP**
 
-Things marked TODO are filled in after the production install (see `user-steps.md`).
-
 ---
 
 ## Tagline
@@ -137,4 +135,4 @@ https://developer.atlassian.com/console/install/ce79a7e1-5d05-42e1-b4ca-fd224e7c
 
 **Privacy policy:** https://github.com/bhavishyajain545/handover/blob/main/PRIVACY.md
 
-**Video:** TODO (YouTube URL)
+**Video:** https://youtu.be/Ni6q3_a_zTc
