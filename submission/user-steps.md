@@ -26,3 +26,7 @@ Run every command in your own terminal, inside `C:\Users\admin\Downloads\hackath
 10. Devpost: new submission, paste from `devpost.md` and `testing-instructions.md`, replace every TODO (installation link, repository, privacy link, video link, app id in the MCP command), choose category **Apps for Business Teams** and the three bonus prizes, submit before 22 Dec 2026 12:00 pm Pacific.
 
 Optional, for the fourth bonus prize (Marketplace): submit the app for listing from the developer console and paste the review ticket link into Devpost.
+
+## Status, 3 Dec 2026
+
+Submitted to Codegeist 2026 on Devpost: https://devpost.com/software/handover-04bwa7 (category Apps for Business Teams, bonus prize Best apps with Teamwork Graph integration). Video: https://youtu.be/Ni6q3_a_zTc. The entry can be edited until the deadline, 22 Dec 2026 12:00 pm Pacific.
