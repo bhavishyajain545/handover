@@ -100,7 +100,8 @@ Checked by hand on the live site on 3 Dec 2026:
 | Handover page | production | Real graph data: 33 goals and projects for one user; four work items due inside the absence for another, each marked "needs an owner" with a suggested cover and reasons |
 | Save plan, "Who is away" | production and development | Plan saved with named covers and a note; listed for everyone |
 | Issue panel | production | "Assignee away", the dates, the cover named for that issue, and the note |
-| Confluence page | development | Published with the cover table and all sections |
-| Rovo agent | development | Answered from two of its four actions, same result as the page |
+| MCP tools | production | Claude Code as an outside client called two tools and got the same four items and covers as the page (`demo/mcp-proof.png`) |
+| Confluence page | production | Published with the cover table and all sections |
+| Rovo agent | production | Answered from two of its four actions, same result as the page |
 
-Not yet checked: the MCP tools from an external client, and item types the demo site has no data for (reviews owed, pull requests, meetings). See `submission/` for the Devpost draft, judge instructions and the video script.
+Not yet checked: item types the demo site has no data for (reviews owed, pull requests, meetings). See `submission/` for the Devpost draft, judge instructions and the video script.

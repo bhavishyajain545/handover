@@ -232,8 +232,8 @@ def splice_still(target, at):
     filters = [
         f"[0:v]trim=0:{at},setpts=PTS-STARTPTS[v0]",
         f"[0:a]atrim=0:{at},asetpts=PTS-STARTPTS[a0]",
-        # The top of the screenshot: the question, the tool call and the start of the answer.
-        f"[1:v]crop=iw:ih*0.72:0:0,scale=-2:{h},pad={w}:{h}:(ow-iw)/2:0:color=0x1e1e1e,setsar=1,fps=30,format=yuv420p[v1]",
+        # The whole screenshot, fitted inside the frame whatever its shape.
+        f"[1:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=0x1e1e1e,setsar=1,fps=30,format=yuv420p[v1]",
         f"[2:a]adelay=500:all=1,apad=whole_dur={hold},atrim=0:{hold},aresample=44100,aformat=channel_layouts=stereo[a1]",
         f"[0:v]trim={at},setpts=PTS-STARTPTS[v2]",
         f"[0:a]atrim={at},asetpts=PTS-STARTPTS[a2]",

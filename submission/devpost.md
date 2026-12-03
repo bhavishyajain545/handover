@@ -30,7 +30,7 @@ Pick a person and the dates they are away. Handover walks the Teamwork Graph fro
 - **The cover, where people look for it.** Once a plan is saved, every Jira issue assigned to the absent person shows a Handover panel: who is away, until when, who to talk to instead.
 - **A Confluence page** for the team and for the person coming back.
 - **A Rovo agent**: "I am away for the next two weeks. What do I need to hand over?"
-- **Four MCP tools** with the same answers for any outside agent, and a `SKILL.md` that teaches a third-party agent when and how to call them.
+- **Four MCP tools** with the same answers for any outside agent (checked with Claude Code as the client), and a `SKILL.md` that teaches a third-party agent when and how to call them.
 
 ## Who it is for
 
@@ -87,8 +87,11 @@ On a Jira Service Management demo site with sample teams, goals and projects (3 
 | Issue panel | An issue assigned to the absent person showed "Assignee away", the dates, the cover named for that issue and the note |
 | Confluence | Published the page with the cover table and all sections |
 | Rovo agent | Asked what needs a cover and who covers an issue; the agent called both actions and gave the same answer as the page |
+| MCP tools | Claude Code, as an outside client, called the tools through the Atlassian MCP server and got the same items and covers as the page |
 
 ## Challenges
+
+- **The graph turns away bursts.** A handover needs twenty to thirty reads. Sent all at once, some came back refused, and a different handful each time, so a handover would quietly lose its work items or its teams. The app had been built to report a failed read rather than show an empty list, which is how this was caught: first as a yellow warning in a video take, then when an outside agent said the answer "isn't complete". Reads now go three at a time and a refused read is retried with a jittered wait.
 
 - **Pull request authors.** A code host often does not tell Atlassian which Atlassian account wrote a pull request, so "pull requests by this user" can be empty for someone with five open. The reliable path is a second hop: person, to their open work items, to the pull requests linked to each. The app does both and merges them.
 - **Teams contain more than people.** A team's member list includes bots and former colleagues. Suggesting a bot as a cover would end the demo. The app checks every candidate against Jira and drops anything that is not an active human account, and says so if Jira cannot tell.
@@ -120,7 +123,7 @@ Handover is a Forge app (manifest, UI Kit front end, Forge functions, Forge stor
 
 **Rovo agents.** `rovo:agent` "Handover Planner" with four `action` modules (prepare-handover, list-waiting-on-person, list-current-handovers, get-issue-cover). The actions are reusable by any other agent. The agent resolves a person from a name, works out dates from phrases like "next two weeks", and is instructed to report suggested and confirmed covers exactly as the tool does.
 
-**Atlassian MCP.** The same four actions are exposed as tools through `rovo:mcp`. `skills/handover/SKILL.md` in the repository is an open skill file for third-party agents. TODO: one sentence on the external client check, with the screenshot.
+**Atlassian MCP.** The same four actions are exposed as tools through `rovo:mcp`. `skills/handover/SKILL.md` in the repository is an open skill file for third-party agents. Checked with Claude Code as the external client on 3 Dec 2026: it connected to the app's endpoint (`https://mcp.atlassian.com/forge/ce79a7e1-5d05-42e1-b4ca-fd224e7c91ac`), signed in, called two of the tools, and returned the same four items and the same four covers the Handover page shows, plus the cover for one issue. The screenshot is `demo/mcp-proof.png` in the repository and is shown in the video.
 
 ## Testing instructions for judges
 
