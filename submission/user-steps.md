@@ -18,9 +18,9 @@ Run every command in your own terminal, inside `C:\Users\admin\Downloads\hackath
    `npm run forge -- deploy -e production`
    `npm run forge -- install -e production --site one-atlas-hpju.atlassian.net --product jira`
    `npm run forge -- install -e production --site one-atlas-hpju.atlassian.net --product confluence`
-5. Developer console (developer.atlassian.com/console/myapps, Handover, Distribution): choose **Sharing**, fill the form (privacy policy URL = the PRIVACY.md link on GitHub; it stores personal data: yes), tick the legal boxes, copy the **installation link**.
+5. Developer console (developer.atlassian.com/console/myapps, Handover, Distribution): choose **Sharing**, fill the form (privacy policy URL = https://github.com/bhavishyajain545/handover/blob/main/PRIVACY.md; it stores personal data: yes), tick the legal boxes, copy the **installation link**.
 6. Atlassian Administration, Apps, Sites, one-atlas-hpju, Connected apps, Handover, View app details, Tools: **Enable tools** (needed for the MCP check).
-7. Create a GitHub repository `handover`, push this folder (no `node_modules`, no `demo/.profile`).
+7. GitHub repository: done on 3 Dec 2026, https://github.com/bhavishyajain545/handover (public). After later changes: `git add -A`, `git commit`, `git push`.
 8. Record the video: `python demo/make_video.py login` once, then `python demo/make_video.py all` with the `DEMO_*` variables set (see `video-script.md`).
 9. Upload the video to YouTube as **Public**.
 10. Devpost: new submission, paste from `devpost.md` and `testing-instructions.md`, replace every TODO (installation link, repository, privacy link, video link, app id in the MCP command), choose category **Apps for Business Teams** and the three bonus prizes, submit before 22 Dec 2026 12:00 pm Pacific.

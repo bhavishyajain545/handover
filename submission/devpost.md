@@ -128,8 +128,8 @@ See `testing-instructions.md` (paste it into the Devpost field).
 
 **Installation link:** TODO
 
-**Source code:** TODO (GitHub repository URL)
+**Source code:** https://github.com/bhavishyajain545/handover
 
-**Privacy policy:** TODO (link to PRIVACY.md in the repository)
+**Privacy policy:** https://github.com/bhavishyajain545/handover/blob/main/PRIVACY.md
 
 **Video:** TODO (YouTube URL)
