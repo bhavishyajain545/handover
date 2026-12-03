@@ -18,7 +18,7 @@ Run every command in your own terminal, inside `C:\Users\admin\Downloads\hackath
    `npm run forge -- deploy -e production`
    `npm run forge -- install -e production --site one-atlas-hpju.atlassian.net --product jira`
    `npm run forge -- install -e production --site one-atlas-hpju.atlassian.net --product confluence`
-5. Developer console (developer.atlassian.com/console/myapps, Handover, Distribution): choose **Sharing**, fill the form (privacy policy URL = https://github.com/bhavishyajain545/handover/blob/main/PRIVACY.md; it stores personal data: yes), tick the legal boxes, copy the **installation link**.
+5. (Done on 3 Dec 2026; the link is in `devpost.md`.) Developer console (developer.atlassian.com/console/myapps, Handover, Distribution): choose **Sharing**, fill the form (privacy policy URL = https://github.com/bhavishyajain545/handover/blob/main/PRIVACY.md; it stores personal data: yes), tick the legal boxes, copy the **installation link**.
 6. Atlassian Administration, Apps, Sites, one-atlas-hpju, Connected apps, Handover, View app details, Tools: **Enable tools** (needed for the MCP check).
 7. GitHub repository: done on 3 Dec 2026, https://github.com/bhavishyajain545/handover (public). After later changes: `git add -A`, `git commit`, `git push`.
 8. Record the video: `python demo/make_video.py login` once, then `python demo/make_video.py all` with the `DEMO_*` variables set (see `video-script.md`).
