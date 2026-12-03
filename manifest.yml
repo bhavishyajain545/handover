@@ -1,0 +1,175 @@
+modules:
+  jira:globalPage:
+    - key: handover-page
+      resource: page
+      resolver:
+        function: resolver
+      render: native
+      title: Handover
+      icon: resource:assets;icon.svg
+
+  jira:issueContext:
+    - key: handover-context
+      resource: context
+      resolver:
+        function: resolver
+      render: native
+      title: Handover
+      label: Handover
+      icon: resource:assets;icon.svg
+
+  rovo:agent:
+    - key: handover-agent
+      name: Handover Planner
+      description: Works out everything a person has in flight before they go away,
+        who is waiting on them, and who should cover each item.
+      icon: resource:assets;icon.svg
+      prompt: resource:assets;agent-prompt.txt
+      conversationStarters:
+        - I am away for the next two weeks. What do I need to hand over?
+        - Who is waiting on a review from me?
+        - Who is away right now, and who is covering for them?
+        - Who is covering this issue while its assignee is away?
+      actions:
+        - prepare-handover
+        - list-waiting-on-person
+        - list-current-handovers
+        - get-issue-cover
+
+  rovo:mcp:
+    - key: handover-mcp
+      name: Handover
+      tools:
+        - prepare-handover
+        - list-waiting-on-person
+        - list-current-handovers
+        - get-issue-cover
+
+  action:
+    - key: prepare-handover
+      name: Prepare a handover
+      function: prepareHandover
+      actionVerb: GET
+      description: >
+        Lists everything a person has in flight from the Teamwork Graph, what
+        happens to each item while they are away, and a suggested cover with
+        reasons. Use for questions about leave, cover or responsibilities.
+      inputs:
+        person:
+          title: Person
+          type: string
+          required: false
+          description: Who is going away. A name, an email address, an Atlassian account
+            id, or "me". Defaults to the person asking.
+        from:
+          title: First day away
+          type: string
+          required: false
+          description: First day of the absence as YYYY-MM-DD. Defaults to today.
+        to:
+          title: Last day away
+          type: string
+          required: false
+          description: Last day of the absence as YYYY-MM-DD. Defaults to 14 days from the
+            first day.
+    - key: list-waiting-on-person
+      name: List people waiting on a person
+      function: listWaitingOnPerson
+      actionVerb: GET
+      description: >
+        Lists the pull request reviews a person still owes, who is waiting on
+        each one, and who else could review it. Use it to answer who is blocked
+        by someone being away.
+      inputs:
+        person:
+          title: Person
+          type: string
+          required: false
+          description: A name, an email address, an Atlassian account id, or "me".
+            Defaults to the person asking.
+        from:
+          title: First day away
+          type: string
+          required: false
+          description: First day of the absence as YYYY-MM-DD. Defaults to today.
+        to:
+          title: Last day away
+          type: string
+          required: false
+          description: Last day of the absence as YYYY-MM-DD. Defaults to 14 days from the
+            first day.
+    - key: list-current-handovers
+      name: List current handovers
+      function: listCurrentHandovers
+      actionVerb: GET
+      description: >
+        Lists the saved handover plans that are active now or start in the
+        future: who is away, the dates, and their default cover.
+      inputs:
+        topic:
+          title: Topic
+          type: string
+          required: false
+          description: Optional. Not used for filtering; every current plan is returned.
+    - key: get-issue-cover
+      name: Get the cover for an issue
+      function: getIssueCover
+      actionVerb: GET
+      description: >
+        For one Jira issue, says whether its assignee is away under a saved
+        handover plan and who is covering the issue.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example OPS-123.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: prepareHandover
+      handler: actions.prepareHandover
+    - key: listWaitingOnPerson
+      handler: actions.listWaitingOnPerson
+    - key: listCurrentHandovers
+      handler: actions.listCurrentHandovers
+    - key: getIssueCover
+      handler: actions.getIssueCover
+
+resources:
+  - key: page
+    path: src/frontend/page.jsx
+  - key: context
+    path: src/frontend/context.jsx
+  - key: assets
+    path: assets
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+    - read:space:confluence
+    - write:page:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:issue:jira
+    - read:graph:issue-status:jira
+    - read:graph:pull-request:external
+    - read:graph:goal:atlassian
+    - read:graph:project:atlassian
+    - read:graph:page:confluence
+    - read:graph:calendar-event:external
+
+app:
+  id: ari:cloud:ecosystem::app/ce79a7e1-5d05-42e1-b4ca-fd224e7c91ac
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
