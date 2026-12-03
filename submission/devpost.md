@@ -72,7 +72,7 @@ It is a handover tool, not a monitoring tool. It does not read what anyone viewe
 - **Rovo**: a `rovo:agent` with four actions; the same actions exposed through `rovo:mcp`; an open `SKILL.md` for third-party agents.
 - **Jira REST** to tell real, active people from bots and deactivated accounts in a team; **Confluence v2** for the page.
 - The app makes no call outside Atlassian and is eligible for **Runs on Atlassian**.
-- The rules are a pure engine with no Forge imports (dates, item shapes, urgency, cover suggestion, pack, plan, report), so the page, the issue panel, the Confluence page, the agent and the MCP tools all answer from the same code. 74 unit tests.
+- The rules are a pure engine with no Forge imports (dates, item shapes, urgency, cover suggestion, pack, plan, report), so the page, the issue panel, the Confluence page, the agent and the MCP tools all answer from the same code. 75 unit tests.
 
 ## Checked on a live site
 

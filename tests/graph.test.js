@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { READS, PAGE, MAX_LINKED_LOOKUPS, BATCH, inBatches, readConnection, personItems, teamMembers, openWorkCount, workItemAri, rethrowIfConsentNeeded } from '../src/services/graph.js';
+import { READS, PAGE, MAX_LINKED_LOOKUPS, BATCH, RETRY_DELAYS_MS, inBatches, readConnection, personItems, teamMembers, openWorkCount, workItemAri, rethrowIfConsentNeeded } from '../src/services/graph.js';
 import { resolveWindow } from '../src/engine/dates.js';
 import {
   NOW, CLOUD, PRIYA, SAM, LEE, BOT, user, workNode, prNode, goalNode, projectNode, pageNode, meetingNode, teamNode, json, connection, fakeGraph,
@@ -76,7 +76,26 @@ test('a read that fails is tried again before it is reported as a gap', async ()
   const dead = fakeGraph({ handover_teams: () => json({}, 503) });
   const gone = await readConnection(dead, 'teams', ARI);
   assert.equal(dead.calls.length, 3);
+  // Outside tests there are three waits, so four attempts.
+  assert.equal(RETRY_DELAYS_MS.length, 3);
   assert.equal(gone.gap, 'Teams could not be read from the Teamwork Graph (HTTP 503).');
+});
+
+test('the first reads for a person also go a few at a time', async () => {
+  let running = 0;
+  let peak = 0;
+  const graph = fakeGraph();
+  const original = graph.request;
+  graph.request = async (...args) => {
+    running += 1;
+    peak = Math.max(peak, running);
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    running -= 1;
+    return original(...args);
+  };
+  await personItems(graph, PRIYA, window, NOW);
+  assert.equal(graph.calls.length, 7);
+  assert.ok(peak <= BATCH, `peak ${peak}`);
 });
 
 test('fan-out reads go a few at a time and keep their order', async () => {

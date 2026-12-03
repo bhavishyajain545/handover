@@ -91,7 +91,7 @@ Copy `skills/handover/SKILL.md` into the agent's skills folder so it knows when 
 
 ## Status
 
-74 unit tests pass (`npm test`). Deployed to the Forge production environment and installed on a Jira + Confluence demo site.
+75 unit tests pass (`npm test`). Deployed to the Forge production environment and installed on a Jira + Confluence demo site.
 
 Checked by hand on the live site on 3 Dec 2026:
 

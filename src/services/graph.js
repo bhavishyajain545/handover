@@ -126,18 +126,19 @@ export const READS = {
 };
 
 /** Waits between attempts at one page. The graph sheds load under bursts; a short wait usually clears it. */
-export const RETRY_DELAYS_MS = [400, 1200];
+export const RETRY_DELAYS_MS = [500, 1500, 3000];
 /** Reads sent at once in the fan-out steps (linked pull requests, team members, candidate workloads). */
-export const BATCH = 4;
+export const BATCH = 3;
 
 const sleep = (ms) => (ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : Promise.resolve());
 
-/** One page, tried up to three times. @returns {Promise<{connection: object} | {gap: string}>} */
+/** One page, tried up to four times. @returns {Promise<{connection: object} | {gap: string}>} */
 async function readPage(graph, spec, variables) {
   const delays = graph.retryDelays ?? RETRY_DELAYS_MS;
   let gap = `${spec.label} could not be read from the Teamwork Graph.`;
   for (let attempt = 0; attempt <= delays.length; attempt += 1) {
-    if (attempt > 0) await sleep(delays[attempt - 1]);
+    // Jitter, so reads that failed together do not all come back at the same instant.
+    if (attempt > 0) await sleep(delays[attempt - 1] > 0 ? delays[attempt - 1] + Math.floor(Math.random() * 300) : 0);
     try {
       const response = await graph.request(spec.query, variables, spec.operation);
       if (!response?.ok) {
@@ -153,6 +154,8 @@ async function readPage(graph, spec, variables) {
       gap = `${spec.label} could not be read from the Teamwork Graph.`;
     }
   }
+  // Which read failed and how, for the app logs. No item content is logged.
+  console.warn(`Teamwork Graph read failed after ${delays.length + 1} attempts: ${spec.operation}: ${gap}`);
   return { gap };
 }
 
@@ -206,15 +209,19 @@ export function workItemAri(cloudId, issueId) {
  */
 export async function personItems(graph, personId, window, now = Date.now()) {
   const id = userAri(personId);
-  const [work, authored, reviewing, owned, pages, meetings, teams] = await Promise.all([
-    readConnection(graph, 'work', id),
-    readConnection(graph, 'authored', id),
-    readConnection(graph, 'reviewing', id),
-    readConnection(graph, 'owned', id),
-    readConnection(graph, 'pages', id, { maxPages: 1 }),
-    readConnection(graph, 'meetings', id, { extra: { window: lookAheadDuration(window, now) }, maxPages: 2 }),
-    readConnection(graph, 'teams', id, { maxPages: 1 }),
-  ]);
+  // A few at a time: the graph turns requests away when one user sends many at once.
+  const [work, authored, reviewing, owned, pages, meetings, teams] = await inBatches(
+    [
+      () => readConnection(graph, 'work', id),
+      () => readConnection(graph, 'authored', id),
+      () => readConnection(graph, 'reviewing', id),
+      () => readConnection(graph, 'owned', id),
+      () => readConnection(graph, 'pages', id, { maxPages: 1 }),
+      () => readConnection(graph, 'meetings', id, { extra: { window: lookAheadDuration(window, now) }, maxPages: 2 }),
+      () => readConnection(graph, 'teams', id, { maxPages: 1 }),
+    ],
+    (read) => read(),
+  );
 
   const workNodes = ofType(work.nodes, 'JiraWorkItem');
   const workItems = workNodes.map(workItemFrom).filter(Boolean);
